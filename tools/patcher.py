@@ -167,9 +167,7 @@ if __name__ == '__main__':
     ap.add_argument('--sharp', action='store_true', help='also turn the copy filter off')
     ap.add_argument('--patches', help='patches json (default: prebuilt/patches.json)')
     a = ap.parse_args()
-    key = find_key(a.key)
-    if not key:
-        sys.exit('common-key.bin (the 16-byte Wii common key) not found; pass --key')
+    key = find_key(a.key)                              # None: use the built-in key
     sel = [] if a.no_cc else ['cc']
     if not a.no_cc and not a.no_gc:
         sel.append('gc')

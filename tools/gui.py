@@ -87,7 +87,7 @@ class App(BASE):
         if self.key:
             self.keylabel.configure(text='Wii common key: %s' % os.path.basename(self.key), fg='#060')
         else:
-            self.keylabel.configure(text='Wii common key: not found (16-byte common-key.bin)', fg='#a00')
+            self.keylabel.configure(text='Wii common key: built in', fg='#060')
 
     def pick_key(self):
         p = filedialog.askopenfilename(title='Select the Wii common key', filetypes=[('Key file', '*.bin'), ('All files', '*')])
@@ -146,9 +146,6 @@ class App(BASE):
             return
         if not os.path.isfile(path):
             messagebox.showerror('Not a file', '%s is not a file.' % path)
-            return
-        if not self.key:
-            messagebox.showerror('No common key', 'Choose the 16-byte Wii common key (common-key.bin) first.')
             return
         which = []
         if self.cc.get():

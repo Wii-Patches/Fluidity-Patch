@@ -57,8 +57,7 @@ Vague Rant's mapping, unchanged (see his thread for the table).
 
 ### Patch your WAD
 
-You need a clean `.wad` of the game. The 16-byte Wii **common key**
-(`common-key.bin`), which a WAD is re-encrypted with, ships in `tools/prebuilt/`;
+You need a clean `.wad` of the game. The Wii **common key** is built in;
 pass `--key` to use another. Download the patcher for your system from the releases page, or run
 it from source (Python 3 with tkinter and `pycryptodome`):
 
