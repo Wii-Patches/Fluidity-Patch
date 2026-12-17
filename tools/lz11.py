@@ -1,15 +1,16 @@
 """LZ11 (0x11) decompression and a simple greedy compressor, as used by the
 game's compressed main.dol content in the WAD."""
+
 import struct
 
 
 def decompress(src):
     if src[0] != 0x11:
-        raise ValueError('not LZ11 data')
+        raise ValueError("not LZ11 data")
     size = src[1] | src[2] << 8 | src[3] << 16
     p = 4
     if size == 0:
-        size = struct.unpack('<I', src[4:8])[0]
+        size = struct.unpack("<I", src[4:8])[0]
         p = 8
     out = bytearray()
     while len(out) < size:
@@ -44,16 +45,16 @@ def decompress(src):
 def compress(data, chain=24):
     """LZ11 compressor (greedy, hash chains over a 4 KiB window)."""
     n = len(data)
-    out = bytearray(b'\x11')
-    out += bytes((n & 0xFF, n >> 8 & 0xFF, n >> 16 & 0xFF)) if n < 1 << 24 else b'\0' + struct.pack('<I', n)
+    out = bytearray(b"\x11")
+    out += bytes((n & 0xFF, n >> 8 & 0xFF, n >> 16 & 0xFF)) if n < 1 << 24 else b"\0" + struct.pack("<I", n)
     head = {}
-    prev = [0] * n          # previous position with the same 3-byte key (or -1)
+    prev = [0] * n  # previous position with the same 3-byte key (or -1)
     WIN, MAXLEN = 0x1000, 0x10110
     pos = 0
 
     def insert(p):
         if p + 2 < n:
-            k = data[p:p + 3]
+            k = data[p : p + 3]
             prev[p] = head.get(k, -1)
             head[k] = p
 
@@ -65,7 +66,7 @@ def compress(data, chain=24):
                 break
             best_len, best_disp = 0, 0
             if pos + 2 < n:
-                k = data[pos:pos + 3]
+                k = data[pos : pos + 3]
                 cand = head.get(k, -1)
                 tries = chain
                 limit = min(MAXLEN, n - pos)
